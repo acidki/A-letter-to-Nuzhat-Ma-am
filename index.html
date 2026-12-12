@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A Letter to Nuzhat Ma'am</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Main 16:9 Stage (Atmospheric Pixel Art Canvas + Sleek In-World UI) -->
+    <main id="stage">
+      <canvas id="game-canvas" width="640" height="360"></canvas>
+
+      <!-- Sleek Floating HUD matching dark-navy & gold RPG style -->
+      <div id="hud" class="hud-overlay hidden">
+        <div class="hud-top-row">
+          <div class="hud-location-pill">
+            <span id="hud-day" class="hud-day">DAY 1</span>
+            <span class="hud-sep">•</span>
+            <span id="hud-name" class="hud-name">Nuzhat Ma'am</span>
+          </div>
+
+          <div class="quest-banner" id="quest-banner">
+            <span class="quest-prefix">New Task:</span>
+            <span id="hud-objective">Walk inside the classroom</span>
+          </div>
+        </div>
+
+        <div class="hud-bottom-right">
+          <button id="btn-sound" class="corner-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">🔊 Sound: ON</button>
+        </div>
+      </div>
+
+      <!-- Contextual Action Prompt Pill -->
+      <button id="interact-pill" class="interact-pill hidden" type="button">
+        <span class="key-cap">E</span>
+        <span id="interact-label">Speak to Class</span>
+      </button>
+
+      <!-- Phone Text Notifications Overlay (Teachers' Lounge) -->
+      <aside id="phone-feed" class="phone-feed hidden" aria-live="polite">
+        <div class="phone-header">
+          <span class="phone-dot"></span>
+          <span>Messages • Teachers' Lounge</span>
+        </div>
+        <div id="phone-messages" class="phone-messages"></div>
+        <div class="phone-footer">
+          <button id="phone-next" class="rpg-btn rpg-btn-gold" type="button">Continue</button>
+        </div>
+      </aside>
+
+      <!-- Title Overlay -->
+      <section id="screen-title" class="overlay screen-title">
+        <div class="title-card rpg-panel">
+          <div class="title-portrait-frame">
+            <img src="assets/sprites/pose_7.png" alt="Nuzhat Ma'am" class="pixel-img title-portrait" />
+          </div>
+          <div class="title-copy">
+            <p class="title-kicker">AN INTERACTIVE TRIBUTE STORY</p>
+            <h1>A Letter to Nuzhat Ma'am</h1>
+            <p class="title-sub">
+              Step into Room 302. Relive the lectures, the patience, the moments taken for granted, and the gratitude we never got to say properly.
+            </p>
+            <div class="title-actions">
+              <button id="btn-start" class="rpg-btn rpg-btn-gold" type="button">▶ Begin Story</button>
+              <button id="btn-title-sound" class="rpg-btn" type="button">Sound: ON</button>
+            </div>
+            <p class="controls-note">Move: WASD / Arrow Keys / Click / Touch D-pad &nbsp;•&nbsp; Interact: E / Space / ACT</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Black Screen Memory / Narrative Cutscene -->
+      <section id="screen-black" class="overlay screen-memory screen-black hidden">
+        <div class="memory-inner">
+          <div id="black-lines" class="memory-lines"></div>
+          <button id="black-continue" class="memory-continue hidden" type="button">Press Space or Click to Continue</button>
+        </div>
+      </section>
+
+      <!-- White Screen Memory Transition -->
+      <section id="screen-white" class="overlay screen-memory screen-white hidden">
+        <div class="memory-inner">
+          <div id="white-lines" class="memory-lines"></div>
+          <button id="white-continue" class="memory-continue hidden" type="button">Press Space or Click to Continue</button>
+        </div>
+      </section>
+
+      <!-- RPG Dialogue + Decision + Name Input Overlay -->
+      <section id="dialogue-layer" class="dialogue-layer hidden">
+        <div class="dialogue-wrap">
+          <div id="portrait-card" class="portrait-card rpg-panel">
+            <img id="portrait-img" src="assets/sprites/pose_0.png" alt="Character portrait" class="pixel-img" />
+          </div>
+          <div class="dialogue-box rpg-panel">
+            <div class="dialogue-header">
+              <span id="dialogue-speaker" class="speaker-tag">Ma'am</span>
+            </div>
+            <p id="dialogue-text" class="dialogue-text"></p>
+
+            <!-- Name Input Form -->
+            <form id="name-form" class="name-form hidden">
+              <label for="name-input" class="sr-only">Enter your name</label>
+              <input
+                id="name-input"
+                type="text"
+                maxlength="24"
+                placeholder="Nuzhat"
+                autocomplete="off"
+              />
+              <button type="submit" class="rpg-btn rpg-btn-gold">Confirm</button>
+            </form>
+
+            <!-- Decision Choices -->
+            <div id="choices-box" class="choices-box hidden"></div>
+
+            <!-- Feedback inside dialogue -->
+            <p id="dialogue-feedback" class="dialogue-feedback hidden"></p>
+
+            <div class="dialogue-footer">
+              <button id="dialogue-next" class="dialogue-next hidden" type="button">▼ Continue</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Writing Cutscene Caption & Rolling Credits -->
+      <section id="screen-credits" class="overlay screen-credits hidden">
+        <div id="writing-caption" class="writing-caption hidden">
+          <p class="writing-caption-text">Writing a letter from the heart...</p>
+        </div>
+        <div id="credits-viewport" class="credits-viewport hidden">
+          <div id="credits-roll" class="credits-roll">
+            <p class="credits-kicker">WITH HEARTFELT GRATITUDE</p>
+            <h2 class="credits-title">A Letter of Appreciation</h2>
+            <div class="credits-divider"></div>
+            <p class="credits-line">Thank you for all your hard work throughout this course. Your effort in teaching us did not go unnoticed, and you have truly been a great mentor.</p>
+            <div class="credits-spacer"></div>
+            <p class="credits-line">While your kindness and patience may have been taken for granted by some, please know that they genuinely helped many of us along the way. Thank you for always being so considerate, friendly, and supportive toward your students. It really made a difference in how we navigated this semester.</p>
+            <div class="credits-spacer"></div>
+            <p class="credits-line">Since this might be our last class together, I wanted to leave you with a small token of appreciation—hence this game. I hope you enjoy playing it!</p>
+            <div class="credits-spacer"></div>
+            <p class="credits-role">CREATED BY</p>
+            <p class="credits-author">Sudipto Chakraborty Suvo</p>
+            <div class="credits-spacer"></div>
+            <p class="credits-role">DEDICATED TO</p>
+            <p class="credits-author">Our Algo Ma'am</p>
+            <div class="credits-spacer"></div>
+            <p class="credits-note">Wishing you all the best on the journeys ahead.</p>
+            <div class="credits-spacer"></div>
+            <p class="credits-title">THANK YOU FOR PLAYING</p>
+          </div>
+        </div>
+        <div id="credits-actions" class="credits-actions hidden">
+          <button id="btn-replay" class="rpg-btn rpg-btn-gold" type="button">↺ Play Again</button>
+        </div>
+      </section>
+
+      <!-- Touch Controls -->
+      <div id="touch-controls" class="touch-controls hidden" aria-hidden="true">
+        <div class="dpad">
+          <button data-dir="up" class="dpad-btn dpad-up" type="button">▲</button>
+          <button data-dir="left" class="dpad-btn dpad-left" type="button">◀</button>
+          <button data-dir="right" class="dpad-btn dpad-right" type="button">▶</button>
+          <button data-dir="down" class="dpad-btn dpad-down" type="button">▼</button>
+        </div>
+        <button id="btn-touch-act" class="rpg-btn rpg-btn-gold touch-act" type="button">ACT</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
