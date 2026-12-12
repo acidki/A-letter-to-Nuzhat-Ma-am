@@ -666,7 +666,13 @@ window.StoryEngine = (() => {
             speaker: 'Suvo • HIRL Lab',
             portrait: window.PixelSprites.suvoPoses.shy,
             text: 'Your quiet support and willingness to let us grow made moments like this possible.',
-            onNext: () => triggerFinalApologyScreen()
+            onNext: () => {
+              if (window.DeadPoetsEpilogue?.runMidtermFlashback) {
+                window.DeadPoetsEpilogue.runMidtermFlashback(() => triggerFinalApologyScreen());
+              } else {
+                triggerFinalApologyScreen();
+              }
+            }
           });
         }
       });
@@ -698,7 +704,13 @@ window.StoryEngine = (() => {
           delay: 1400
         }
       ],
-      () => startWritingCutsceneAndCredits()
+      () => {
+        if (window.DeadPoetsEpilogue?.runInStory) {
+          window.DeadPoetsEpilogue.runInStory(() => startWritingCutsceneAndCredits());
+        } else {
+          startWritingCutsceneAndCredits();
+        }
+      }
     );
   }
 
